@@ -13,7 +13,7 @@
   /* Text sizes: the whole site uses only these four */
   --size-large: clamp(38px, 3.8vw, 48px);  /* greeting */
   --size-big: 24px;                         /* section headings, name in the header */
-  --size-normal: 18px;                      /* intro lines, nav, paper titles, logo links */
+  --size-normal: 18px;                      /* intro lines, nav, logo links */
   --size-small: 16px;                       /* body text */
   --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
   color-scheme: light;
@@ -267,12 +267,11 @@ h4 {
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 27px;
-  border-top: 1px solid var(--line);
-  padding: 30px 0;
+  align-items: center;   /* text is centred vertically on its image */
+  padding: 14px 0;
 }
 
 .paper:first-child {
-  border-top: 0;
   padding-top: 0;
 }
 
@@ -281,14 +280,13 @@ h4 {
 }
 
 .paper-image {
-  align-self: start;
-  margin-top: 4px;
   overflow: hidden;
   border-radius: 4px;
 }
 
-/* Paper images are cropped to 3:2. To choose which part stays visible,
-   set object-position on the <img> in index.html (e.g. "75% center" = keep the right side). */
+/* Paper images are cropped to 3:2 by default (override with an inline aspect-ratio on the <img>).
+   To choose which part stays visible, set object-position on the <img> in index.html
+   (e.g. "75% center" = keep the right side). */
 .paper img {
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -297,8 +295,21 @@ h4 {
   transition: transform .3s;
 }
 
+/* Images are decorative (the title is the link) but zoom slightly on hover */
 .paper-image:hover img {
   transform: scale(1.03);
+}
+
+/* Several papers sharing one image (e.g. the sleep papers):
+   entries are stacked closer together, with no lines between them */
+.paper-group article + article {
+  margin-top: 14px;
+}
+
+/* The group's image is a portrait crop (assets/sleep-portrait.jpg, 420 × 480,
+   from source/sleep_large.png), sized to roughly 90% of the height of its three entries */
+.paper-group img {
+  aspect-ratio: 7 / 8;
 }
 
 /* Journal line, e.g. "Nature, 2024 · Press release" */
@@ -325,12 +336,17 @@ h4 {
   color: var(--ink);
 }
 
-/* Paper titles */
+/* Paper titles: same size as the rest of the paper text, set apart by weight */
 h4 {
-  font-size: var(--size-normal);
+  font-size: var(--size-small);
   font-weight: 500;
   letter-spacing: 0;
-  margin: 6px 0 8px;
+  margin: 1px 0;
+}
+
+/* Journal, title and authors sit tighter than body text */
+.paper {
+  line-height: 1.45;
 }
 
 /* Links without a resting underline (nav, paper titles, "Back to top"):
@@ -671,11 +687,16 @@ footer {
   .paper {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 26px 0;
+    padding: 14px 0;
   }
 
   .paper-image {
     max-width: 320px;
+  }
+
+  /* Keep the portrait crop small when stacked above its text */
+  .paper-group .paper-image {
+    max-width: 180px;
   }
 
   .career {
